@@ -393,7 +393,7 @@
             }
         });
 
-        function executarCerca(tipus) {
+		function executarCerca(tipus) {
             const input = document.getElementById('txtParaula');
             const text = input.value.trim();
             
@@ -409,7 +409,14 @@
                 targetUrl = `https://dlc.iec.cat/Results?DecEntradaText=${textEncoded}`;
             } 
             else if (tipus === 'sinonims') {
-                targetUrl = `https://sinonims.iec.cat/sinonims_cerca_sin.asp?pclau2=${textEncoded}`;
+                // Comprovar si l'usuari és en un dispositiu mòbil o pantalla petita
+                const esMobil = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
+
+                if (esMobil) {
+                    targetUrl = `https://sinonims.iec.cat/mobil/entrada_mb.asp?pclau2=${textEncoded}`;
+                } else {
+                    targetUrl = `https://sinonims.iec.cat/sinonims_cerca_sin.asp?pclau2=${textEncoded}`;
+                }
             } 
             else if (tipus === 'rae') {
                 targetUrl = `https://dle.rae.es/${textEncoded}`;
