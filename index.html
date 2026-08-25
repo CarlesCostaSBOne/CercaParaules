@@ -334,6 +334,30 @@
                     </button>
                 </div>
             </div>
+			<div id="chrome-extension-promo" style="display: none; text-align: center; margin: 0.8rem 0 0.4rem 0; padding: 0.6rem;">
+				<p style="margin: 0; font-size: 0.9rem; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 8px;">
+					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
+						<rect x="3" y="3" width="18" height="18" rx="2"/>
+						<path d="M12 8v8M8 12h8"/>
+					</svg>
+					<span>
+						Instal·la't l'<a href="https://chromewebstore.google.com/detail/cercador-ling%C3%BC%C3%ADstic/gjeomdeapcbmhlapaakofiocabboagcg?pli=1"
+						   target="_blank" rel="noopener noreferrer"
+						   style="color: #FFFFFF; text-decoration: underline; font-weight: 700;">extensió pel navegador
+						</a>
+					</span>
+				</p>
+			</div>
+			<script>
+			(function() {
+				var userAgent = navigator.userAgent.toLowerCase();
+				var isChromium = userAgent.indexOf('chrome') > -1 && userAgent.indexOf('edg') === -1;
+				
+				if (isChromium) {
+					document.getElementById('chrome-extension-promo').style.display = 'block';
+				}
+			})();
+			</script>
         </div>
     </header>
 
