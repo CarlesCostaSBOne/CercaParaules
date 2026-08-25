@@ -341,7 +341,7 @@
 						<path d="M12 8v8M8 12h8"/>
 					</svg>
 					<span>
-						Instal·la't l'<a href="https://chromewebstore.google.com/detail/cercador-ling%C3%BC%C3%ADstic/gjeomdeapcbmhlapaakofiocabboagcg?pli=1"
+						Instal·la't l'<a href="https://chromewebstore.google.com/detail/cercador-ling%C3%AFstic/gjeomdeapcbmhlapaakofiocabboagcg?pli=1"
 						   target="_blank" rel="noopener noreferrer"
 						   style="color: #FFFFFF; text-decoration: underline; font-weight: 700;">extensió pel navegador
 						</a>
@@ -351,9 +351,18 @@
 			<script>
 			(function() {
 				var userAgent = navigator.userAgent.toLowerCase();
+				
+				// 1. Comprova que NO és mòbil/tablet
+				var isMobile = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini|mobile/i.test(userAgent);
+				
+				// 2. Comprova que SÍ que és Chromium (Chrome/Chromium sin Edge)
 				var isChromium = userAgent.indexOf('chrome') > -1 && userAgent.indexOf('edg') === -1;
 				
-				if (isChromium) {
+				// 3. Comprova que la pantalla és gran (escriptori)
+				var isDesktopScreen = window.innerWidth >= 820;
+				
+				// Només mostra si TOTES les condicions es compleixen
+				if (!isMobile && isChromium && isDesktopScreen) {
 					document.getElementById('chrome-extension-promo').style.display = 'block';
 				}
 			})();
